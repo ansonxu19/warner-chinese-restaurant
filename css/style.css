@@ -266,6 +266,54 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15;
 .lunch-combo .plus { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; color: var(--gold-soft); white-space: nowrap; }
 .lunch-combo p { font-size: 0.95rem; color: rgba(250,245,236,0.9); }
 
+/* ---------- primary CTA emphasis ---------- */
+.btn-xl { padding: 19px 36px; font-size: 0.95rem; font-weight: 700; }
+
+/* ---------- hero lunch teaser ---------- */
+.hero-lunch-tease {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+  font-size: 0.85rem; letter-spacing: 0.08em; color: var(--gold-soft);
+  border-bottom: 1px solid rgba(200,163,75,0.6); padding-bottom: 3px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.hero-lunch-tease:hover { color: var(--cream); border-color: var(--cream); }
+
+/* ---------- full-bleed photo band ---------- */
+.photo-band { position: relative; height: 52vh; min-height: 320px; overflow: hidden; }
+.photo-band img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.photo-band::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(28,25,23,0.18), transparent 40%, rgba(28,25,23,0.45));
+}
+.photo-band figcaption {
+  position: absolute; left: 0; right: 0; bottom: 26px; text-align: center;
+  color: var(--cream); font-family: var(--serif); font-style: italic; font-size: 1.15rem;
+  z-index: 1; text-shadow: 0 2px 12px rgba(28,25,23,0.6);
+}
+
+/* ---------- Google reviews marquee ---------- */
+.gm-head { display: flex; align-items: center; gap: 12px; }
+.gm-wrap { overflow: hidden; position: relative; }
+.gm-wrap::before, .gm-wrap::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 70px; z-index: 2; pointer-events: none;
+}
+.gm-wrap::before { left: 0; background: linear-gradient(90deg, var(--cream), transparent); }
+.gm-wrap::after { right: 0; background: linear-gradient(270deg, var(--cream), transparent); }
+.section-alt .gm-wrap::before { background: linear-gradient(90deg, var(--cream-dark), transparent); }
+.section-alt .gm-wrap::after { background: linear-gradient(270deg, var(--cream-dark), transparent); }
+.gm-track { display: flex; gap: 24px; width: max-content; animation: gm-scroll 45s linear infinite; padding: 6px 0; }
+.gm-wrap:hover .gm-track { animation-play-state: paused; }
+@keyframes gm-scroll { to { transform: translateX(-50%); } }
+.gm-card {
+  width: 340px; flex: none; background: var(--cream); border: var(--rule);
+  border-left: 3px solid var(--gold); border-radius: 3px; padding: 24px 26px;
+}
+.gm-card .stars { margin-bottom: 10px; }
+.gm-card p { font-family: var(--serif); font-style: italic; font-size: 1rem; line-height: 1.5; }
+.gm-card footer { margin-top: 14px; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.gm-card footer strong { color: var(--red); }
+@media (prefers-reduced-motion: reduce) { .gm-track { animation: none; flex-wrap: wrap; width: auto; } }
+
 /* ---------- testimonials ---------- */
 .quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
 .quote {
@@ -464,6 +512,8 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15;
   .nav-toggle { display: block; }
   .sticky-call { display: block; }
   .hero { min-height: 74vh; }
+  .hero-content { padding-bottom: 40px; }
+  .hero-sub { font-size: 0.95rem; margin-bottom: 22px; }
   .section { padding: 60px 0; }
   body { padding-bottom: 70px; }
 }
