@@ -98,7 +98,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15;
   color: var(--cream); overflow: hidden;
 }
 .hero-bg { position: absolute; inset: 0; }
-.hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .hero-bg::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(28,25,23,0.25) 0%, rgba(28,25,23,0.05) 35%, rgba(28,25,23,0.82) 100%);
