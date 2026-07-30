@@ -104,6 +104,17 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15;
   background: linear-gradient(180deg, rgba(28,25,23,0.25) 0%, rgba(28,25,23,0.05) 35%, rgba(28,25,23,0.82) 100%);
 }
 .hero-content { position: relative; z-index: 2; padding: 0 0 72px; max-width: 780px; }
+.hero-content::before {
+  content: ""; position: absolute; z-index: -1;
+  inset: -36px -60px 26px -60px;
+  background: rgba(28, 25, 23, 0.32);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  border-radius: 10px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 45% 45%, black 45%, transparent 98%);
+  mask-image: radial-gradient(ellipse 75% 70% at 45% 45%, black 45%, transparent 98%);
+  pointer-events: none;
+}
 .hero-kicker {
   display: inline-flex; align-items: center; gap: 10px;
   font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase;
