@@ -106,13 +106,13 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15;
 .hero-content { position: relative; z-index: 2; padding: 0 0 72px; max-width: 780px; }
 .hero-content::before {
   content: ""; position: absolute; z-index: -1;
-  inset: -36px -60px 26px -60px;
-  background: rgba(28, 25, 23, 0.32);
-  backdrop-filter: blur(9px);
-  -webkit-backdrop-filter: blur(9px);
-  border-radius: 10px;
-  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 45% 45%, black 45%, transparent 98%);
-  mask-image: radial-gradient(ellipse 75% 70% at 45% 45%, black 45%, transparent 98%);
+  inset: -10px -14px 96px -14px;
+  background: rgba(28, 25, 23, 0.22);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  border-radius: 8px;
+  -webkit-mask-image: radial-gradient(ellipse 95% 85% at 50% 45%, black 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 95% 85% at 50% 45%, black 55%, transparent 100%);
   pointer-events: none;
 }
 .hero-kicker {
