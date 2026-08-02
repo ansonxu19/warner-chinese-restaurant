@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://warner-chinese-restaurant.com/sitemap.xml
+Sitemap: https://warnerchineserestaurant.com/sitemap.xml
