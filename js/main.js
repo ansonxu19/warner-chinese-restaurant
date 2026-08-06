@@ -47,7 +47,8 @@ if (lightbox) {
       const img = item.querySelector('img');
       lbImg.src = img.src;
       lbImg.alt = img.alt;
-      lbCap.textContent = item.querySelector('figcaption')?.textContent || img.alt;
+      var cap = item.querySelector('figcaption');
+      lbCap.textContent = (cap && cap.textContent) || img.alt;
       lightbox.classList.add('open');
       document.body.style.overflow = 'hidden';
     });
