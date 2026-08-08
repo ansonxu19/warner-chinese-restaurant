@@ -102,32 +102,47 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15;
   color: var(--cream); overflow: hidden;
 }
 .hero-bg { position: absolute; inset: 0; }
-.hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-bg img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 42%;
+  filter: saturate(0.92) contrast(0.97);
+}
+/* two stacked scrims instead of a blur patch:
+   - horizontal, weighted to the reading edge, so the food on the right
+     stays legible as a photograph
+   - vertical, deepening into the empty timber at the base where the
+     headline actually sits */
 .hero-bg::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(28,25,23,0.25) 0%, rgba(28,25,23,0.05) 35%, rgba(28,25,23,0.82) 100%);
+  background:
+    linear-gradient(100deg,
+      rgba(20,16,14,0.80) 0%,
+      rgba(20,16,14,0.66) 30%,
+      rgba(20,16,14,0.34) 55%,
+      rgba(20,16,14,0.08) 78%,
+      rgba(20,16,14,0) 94%),
+    linear-gradient(180deg,
+      rgba(24,20,18,0.38) 0%,
+      rgba(24,20,18,0.08) 22%,
+      rgba(24,20,18,0.46) 52%,
+      rgba(24,20,18,0.80) 78%,
+      rgba(24,20,18,0.93) 100%);
 }
 .hero-content { position: relative; z-index: 2; padding: 0 0 72px; max-width: 780px; }
-.hero-content::before {
-  content: ""; position: absolute; z-index: -1;
-  inset: -10px -14px 96px -14px;
-  background: rgba(28, 25, 23, 0.22);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  border-radius: 8px;
-  -webkit-mask-image: radial-gradient(ellipse 95% 85% at 50% 45%, black 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 95% 85% at 50% 45%, black 55%, transparent 100%);
-  pointer-events: none;
-}
 .hero-kicker {
   display: inline-flex; align-items: center; gap: 10px;
   font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase;
   color: var(--gold-soft); margin-bottom: 18px;
 }
 .hero-kicker::before { content: ""; width: 42px; height: 1px; background: var(--gold); }
-.hero h1 { font-size: clamp(2.4rem, 5.4vw, 4.3rem); font-weight: 500; margin-bottom: 16px; }
+.hero h1 {
+  font-size: clamp(2.4rem, 5.4vw, 4.3rem); font-weight: 500; margin-bottom: 16px;
+  text-shadow: 0 1px 24px rgba(16,12,10,0.55);
+}
 .hero h1 em { font-style: italic; color: var(--gold-soft); }
-.hero-sub { font-size: 1.05rem; color: rgba(250,245,236,0.85); max-width: 520px; margin-bottom: 30px; }
+.hero-sub {
+  font-size: 1.05rem; color: rgba(250,245,236,0.92); max-width: 520px; margin-bottom: 30px;
+  text-shadow: 0 1px 12px rgba(16,12,10,0.6);
+}
 .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
 
 .btn {
@@ -532,6 +547,15 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15;
   .hero { min-height: 74vh; }
   .hero-content { padding-bottom: 40px; }
   .hero-sub { font-size: 0.95rem; margin-bottom: 22px; }
+  /* text spans the full width on phones, so drop the side-weighted scrim
+     and lean on a deeper vertical one instead */
+  .hero-bg::after {
+    background: linear-gradient(180deg,
+      rgba(24,20,18,0.46) 0%,
+      rgba(24,20,18,0.20) 22%,
+      rgba(24,20,18,0.68) 56%,
+      rgba(24,20,18,0.94) 100%);
+  }
   .section { padding: 60px 0; }
   body { padding-bottom: 70px; }
 }
